@@ -7,8 +7,8 @@ import (
 )
 
 type Pair struct {
-	Key   int
-	Value int
+	ID    int
+	Count int
 }
 
 func Day01(lines []string, solve func([]int) int) int {
@@ -17,6 +17,18 @@ func Day01(lines []string, solve func([]int) int) int {
 }
 
 func Part1(numbers []int) int {
+	pairs := getPairsDesc(numbers)
+	return multiply(pairs, 3)
+}
+
+func Part2(numbers []int) int {
+	pairs := getPairsDesc(numbers)
+	slices.Reverse(pairs)
+
+	return multiply(pairs, 3)
+}
+
+func getPairsDesc(numbers []int) []Pair {
 	counts := map[int]int{}
 
 	for _, number := range numbers {
@@ -26,19 +38,22 @@ func Part1(numbers []int) int {
 	pairs := []Pair{}
 
 	for key, value := range counts {
-		pairs = append(pairs, Pair{Key: key, Value: value})
+		pairs = append(pairs, Pair{ID: key, Count: value})
 	}
 
 	slices.SortFunc(pairs, func(a, b Pair) int {
-		return cmp.Compare(a.Value, b.Value)
+		// Multiply by -1 to order by DESC
+		return cmp.Compare(a.Count, b.Count) * -1
 	})
 
-	slices.Reverse(pairs)
+	return pairs
+}
 
+func multiply(pairs []Pair, count int) int {
 	product := 1
 
-	for i := range 3 {
-		product *= pairs[i].Key
+	for i := range count {
+		product *= pairs[i].ID
 	}
 
 	return product
