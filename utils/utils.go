@@ -2,6 +2,7 @@ package utils
 
 import (
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -13,6 +14,22 @@ func GetLines(input string) []string {
 	}
 
 	return lines
+}
+
+func StringsToInts(input []string) []int {
+	ints := make([]int, len(input))
+
+	for i, str := range input {
+		number, err := strconv.Atoi(str)
+
+		if err != nil {
+			panic(err)
+		}
+
+		ints[i] = number
+	}
+
+	return ints
 }
 
 func ReadFile(path string) string {
