@@ -26,12 +26,17 @@ profile.cov
 go.work
 go.work.sum
 
+# Rust
+/rust/target
+
 # env file
 .env
 
 # Editor/IDE
 .idea/
 .vscode/
+
+.DS_Store
 
 # AOC input files
 inputs/
